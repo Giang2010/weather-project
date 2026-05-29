@@ -1,0 +1,22 @@
+artifact_path: file:///D:/DoAn/weather_project/mlruns/2/models/m-03ef6f442931464fbd70b0649c099b8c/artifacts
+flavors:
+  python_function:
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.tensorflow
+    python_version: 3.10.11
+  tensorflow:
+    code: null
+    data: data
+    keras_version: 2.10.0
+    model_type: keras
+    save_format: tf
+mlflow_version: 3.5.1
+model_id: m-03ef6f442931464fbd70b0649c099b8c
+model_size_bytes: 1819478
+model_uuid: m-03ef6f442931464fbd70b0649c099b8c
+prompts: null
+run_id: 09549556778b41aaa7520d01d50de182
+utc_time_created: '2026-05-26 10:34:37.368223'

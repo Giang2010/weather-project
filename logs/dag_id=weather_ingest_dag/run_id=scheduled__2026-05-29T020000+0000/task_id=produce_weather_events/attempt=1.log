@@ -1,0 +1,33 @@
+[2026-05-29T03:14:51.898+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-29T03:14:52.059+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_ingest_dag.produce_weather_events scheduled__2026-05-29T02:00:00+00:00 [queued]>
+[2026-05-29T03:14:52.072+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_ingest_dag.produce_weather_events scheduled__2026-05-29T02:00:00+00:00 [queued]>
+[2026-05-29T03:14:52.073+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-29T03:14:52.090+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): produce_weather_events> on 2026-05-29 02:00:00+00:00
+[2026-05-29T03:14:52.095+0000] {standard_task_runner.py:72} INFO - Started process 248 to run task
+[2026-05-29T03:14:52.099+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'weather_ingest_dag', 'produce_weather_events', 'scheduled__2026-05-29T02:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/weather_ingest_dag.py', '--cfg-path', '/tmp/tmpgy_isyg3']
+[2026-05-29T03:14:52.103+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask produce_weather_events
+[2026-05-29T03:14:52.375+0000] {task_command.py:467} INFO - Running <TaskInstance: weather_ingest_dag.produce_weather_events scheduled__2026-05-29T02:00:00+00:00 [running]> on host ac6ff3d99057
+[2026-05-29T03:14:52.577+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_ingest_dag' AIRFLOW_CTX_TASK_ID='produce_weather_events' AIRFLOW_CTX_EXECUTION_DATE='2026-05-29T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-29T02:00:00+00:00'
+[2026-05-29T03:14:52.579+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-29T03:14:52.621+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-05-29T03:14:52.624+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/project && python Code/producer.py --once']
+[2026-05-29T03:14:52.634+0000] {subprocess.py:99} INFO - Output:
+[2026-05-29T03:14:54.861+0000] {subprocess.py:106} INFO - 🚀 START PRODUCER CYCLE...
+[2026-05-29T03:14:54.864+0000] {subprocess.py:106} INFO - 
+[2026-05-29T03:14:54.865+0000] {subprocess.py:106} INFO - 🕐 Sync at: 2026-05-29 03:14:54.588142
+[2026-05-29T03:14:54.866+0000] {subprocess.py:106} INFO - ❌ Error HoanKiem: connection to server at "host.docker.internal" (192.168.65.254), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+[2026-05-29T03:14:54.867+0000] {subprocess.py:106} INFO - 
+[2026-05-29T03:14:54.868+0000] {subprocess.py:106} INFO - ❌ Error CauGiay: connection to server at "host.docker.internal" (192.168.65.254), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+[2026-05-29T03:14:54.868+0000] {subprocess.py:106} INFO - 
+[2026-05-29T03:14:54.869+0000] {subprocess.py:106} INFO - ❌ Error BaDinh: connection to server at "host.docker.internal" (192.168.65.254), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+[2026-05-29T03:14:54.870+0000] {subprocess.py:106} INFO - 
+[2026-05-29T03:14:54.871+0000] {subprocess.py:106} INFO - ❌ Error DongDa: connection to server at "host.docker.internal" (192.168.65.254), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+[2026-05-29T03:14:54.871+0000] {subprocess.py:106} INFO - 
+[2026-05-29T03:14:54.872+0000] {subprocess.py:106} INFO - ❌ Error HaiBaTrung: connection to server at "host.docker.internal" (192.168.65.254), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+[2026-05-29T03:14:54.872+0000] {subprocess.py:106} INFO - 
+[2026-05-29T03:14:54.973+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-05-29T03:14:55.172+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-29T03:14:55.173+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=weather_ingest_dag, task_id=produce_weather_events, run_id=scheduled__2026-05-29T02:00:00+00:00, execution_date=20260529T020000, start_date=20260529T031452, end_date=20260529T031455
+[2026-05-29T03:14:55.216+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-29T03:14:55.267+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-29T03:14:55.270+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

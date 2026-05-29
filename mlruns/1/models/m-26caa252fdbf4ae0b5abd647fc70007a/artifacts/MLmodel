@@ -1,0 +1,22 @@
+artifact_path: file:///D:/DoAn/weather_project/mlruns/1/models/m-26caa252fdbf4ae0b5abd647fc70007a/artifacts
+flavors:
+  python_function:
+    data: model.xgb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.10.11
+  xgboost:
+    code: null
+    data: model.xgb
+    model_class: xgboost.sklearn.XGBRegressor
+    model_format: xgb
+    xgb_version: 2.0.3
+mlflow_version: 3.5.1
+model_id: m-26caa252fdbf4ae0b5abd647fc70007a
+model_size_bytes: 933353
+model_uuid: m-26caa252fdbf4ae0b5abd647fc70007a
+prompts: null
+run_id: ea1f00f21dd146e0a116b27378518bb9
+utc_time_created: '2026-05-27 03:54:09.906308'

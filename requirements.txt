@@ -1,0 +1,38 @@
+# ============================================================
+#  weather_project — stable requirements (Python 3.10)
+# ============================================================
+
+# ── Database ────────────────────────────────────────────────
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.32
+
+# ── Data processing ─────────────────────────────────────────
+pandas==2.1.4
+numpy==1.23.5   # ⚠️ bắt buộc cho TensorFlow 2.10
+pyarrow==16.1.0
+
+# ── Machine Learning ────────────────────────────────────────
+scikit-learn==1.4.2
+xgboost==2.0.3
+joblib==1.4.2
+
+# ── Deep Learning (DirectML GPU) ────────────────────────────
+tensorflow-cpu==2.10.0  
+keras==2.10.0
+
+# ── Streaming / Kafka ───────────────────────────────────────
+confluent-kafka==2.3.0
+
+# ── Apache Spark ────────────────────────────────────────────
+pyspark==3.5.1
+
+# ── API ─────────────────────────────────────────────────────
+flask==3.0.3
+requests==2.31.0
+
+# ── Dashboard ───────────────────────────────────────────────
+streamlit==1.22.0
+protobuf==3.19.6
+mlflow
+fastapi==0.95.2
+uvicorn[standard]==0.22.0

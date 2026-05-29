@@ -1,0 +1,141 @@
+x-airflow-common: &airflow-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  user: "${AIRFLOW_UID:-50000}:0"
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://postgres:123456@host.docker.internal:5432/airflow_db
+    DB_HOST: host.docker.internal
+    DB_NAME: weather_db
+    DB_USER: postgres
+    DB_PASSWORD: 123456
+    DB_PORT: "5432"
+    KAFKA_SERVER: kafka:9092
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    MLFLOW_BACKEND_STORE_URI: postgresql://postgres:123456@host.docker.internal:5432/mlflow_db
+    MLFLOW_DEFAULT_ARTIFACT_ROOT: /opt/project/mlruns
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./plugins:/opt/airflow/plugins
+    - ./:/opt/project
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.7.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    # Removed healthcheck: Confluent cp-zookeeper image may not include `nc`,
+    # causing the healthcheck to fail even when Zookeeper is running.
+    # If you want an active healthcheck later, replace with a command
+    # supported by the image or use an alternative zookeeper image.
+
+  kafka:
+    image: confluentinc/cp-kafka:7.7.1
+    ports:
+      - "9092:9092"
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    working_dir: /opt/project
+    ports:
+      - "5000:5000"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./:/opt/project
+    command:
+      - sh
+      - -lc
+      - mlflow server --backend-store-uri postgresql://postgres:123456@host.docker.internal:5432/mlflow_db --default-artifact-root /opt/project/mlruns --host 0.0.0.0 --port 5000
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5000').read()\""]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  spark-stream:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    user: "0:0"
+    depends_on:
+      kafka:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+    environment:
+      KAFKA_SERVER: kafka:9092
+      KAFKA_STARTING_OFFSETS: earliest
+      DB_HOST: host.docker.internal
+      DB_NAME: weather_db
+      DB_USER: postgres
+      DB_PASSWORD: 123456
+      DB_PORT: "5432"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      SPARK_CHECKPOINT_DIR: /opt/project/spark_checkpoint
+      SPARK_SUBMIT_OPTS: -Duser.home=/tmp
+      PYSPARK_PYTHON: python3
+      PYSPARK_DRIVER_PYTHON: python3
+    volumes:
+      - ./:/opt/project
+      - spark-checkpoint:/opt/project/spark_checkpoint
+    command: >
+      sh -lc "mkdir -p /opt/project/spark_checkpoint &&
+      chown -R 185:0 /opt/project/spark_checkpoint &&
+      exec /opt/spark/bin/spark-submit
+      --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.2,org.postgresql:postgresql:42.7.3
+      --conf spark.jars.ivy=/tmp/.ivy
+      /opt/project/Code/spark_stream.py"
+    restart: unless-stopped
+
+  airflow-init:
+    <<: *airflow-common
+    command: bash -c "airflow db migrate && airflow users create --username admin --password admin --firstname admin --lastname admin --role Admin --email admin@example.com"
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    restart: unless-stopped
+
+volumes:
+  kafka-data:
+  spark-checkpoint:

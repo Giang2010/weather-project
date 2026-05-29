@@ -1,0 +1,173 @@
+{
+  "models": {
+    "xgb:1": {
+      "model_name": "xgb",
+      "district_id": 1,
+      "mode": "full",
+      "rows": 415079,
+      "mae": 0.31693972126187936,
+      "latest_timestamp": "2026-05-10T22:00:00"
+    },
+    "xgb:2": {
+      "model_name": "xgb",
+      "district_id": 2,
+      "mode": "full",
+      "rows": 415080,
+      "mae": 0.30163088924705356,
+      "latest_timestamp": "2026-05-10T23:00:00"
+    },
+    "xgb:3": {
+      "model_name": "xgb",
+      "district_id": 3,
+      "mode": "full",
+      "rows": 415079,
+      "mae": 0.3017916645895278,
+      "latest_timestamp": "2026-05-10T23:00:00"
+    },
+    "xgb:4": {
+      "model_name": "xgb",
+      "district_id": 4,
+      "mode": "full",
+      "rows": 415079,
+      "mae": 0.30203904632636547,
+      "latest_timestamp": "2026-05-10T23:00:00"
+    },
+    "xgb:5": {
+      "model_name": "xgb",
+      "district_id": 5,
+      "mode": "full",
+      "rows": 415079,
+      "mae": 0.30544140067325226,
+      "latest_timestamp": "2026-05-10T23:00:00"
+    },
+    "lstm:1": {
+      "model_name": "lstm",
+      "district_id": 1,
+      "mode": "full",
+      "rows": 415127,
+      "mae": 0.3498535733490251,
+      "latest_timestamp": "2026-05-10T22:00:00"
+    },
+    "lstm:2": {
+      "model_name": "lstm",
+      "district_id": 2,
+      "mode": "full",
+      "rows": 415128,
+      "mae": 0.32706860835960044,
+      "latest_timestamp": "2026-05-10T23:00:00"
+    },
+    "lstm:3": {
+      "model_name": "lstm",
+      "district_id": 3,
+      "mode": "full",
+      "rows": 415127,
+      "mae": 0.3299571541651182,
+      "latest_timestamp": "2026-05-10T23:00:00"
+    },
+    "lstm:4": {
+      "model_name": "lstm",
+      "district_id": 4,
+      "mode": "full",
+      "rows": 415127,
+      "mae": 0.33853263048976,
+      "latest_timestamp": "2026-05-10T23:00:00"
+    },
+    "lstm:5": {
+      "model_name": "lstm",
+      "district_id": 5,
+      "mode": "full",
+      "rows": 415127,
+      "mae": 0.34575969091260156,
+      "latest_timestamp": "2026-05-10T23:00:00"
+    }
+  },
+  "last_trained_at": {
+    "xgb:1": "2026-05-10T22:00:00",
+    "xgb:2": "2026-05-10T23:00:00",
+    "xgb:3": "2026-05-10T23:00:00",
+    "xgb:4": "2026-05-10T23:00:00",
+    "xgb:5": "2026-05-10T23:00:00",
+    "lstm:1": "2026-05-10T22:00:00",
+    "lstm:2": "2026-05-10T23:00:00",
+    "lstm:3": "2026-05-10T23:00:00",
+    "lstm:4": "2026-05-10T23:00:00",
+    "lstm:5": "2026-05-10T23:00:00"
+  },
+  "monitoring": {
+    "district:1": {
+      "district_id": 1,
+      "major_drift_streak": 4,
+      "last_drift_detected": true,
+      "last_drift_level": "major",
+      "last_mae": 2.224442386627197,
+      "mae_baseline": 2.224442386627197,
+      "mae_increase_ratio": 0.0,
+      "retrain_triggered": false,
+      "last_evaluated_at": "2026-05-11T23:00:00",
+      "last_drift_score": 0.49047647905096736,
+      "retrain_cooldown_active": true,
+      "retrain_cooldown_until": "2026-05-14T09:47:35.617822",
+      "last_retrained_at": "2026-05-13T09:47:35.617822"
+    },
+    "district:2": {
+      "district_id": 2,
+      "major_drift_streak": 4,
+      "last_drift_detected": true,
+      "last_drift_level": "major",
+      "last_mae": 2.3897963682810466,
+      "mae_baseline": 2.3897963682810466,
+      "mae_increase_ratio": 0.0,
+      "retrain_triggered": false,
+      "last_evaluated_at": "2026-05-11T23:00:00",
+      "last_drift_score": 0.4033221024553704,
+      "retrain_cooldown_active": true,
+      "retrain_cooldown_until": "2026-05-14T09:47:49.281996",
+      "last_retrained_at": "2026-05-13T09:47:49.281996"
+    },
+    "district:3": {
+      "district_id": 3,
+      "major_drift_streak": 4,
+      "last_drift_detected": true,
+      "last_drift_level": "major",
+      "last_mae": 2.1296220938364665,
+      "mae_baseline": 2.1296220938364665,
+      "mae_increase_ratio": 0.0,
+      "retrain_triggered": false,
+      "last_evaluated_at": "2026-05-11T23:00:00",
+      "last_drift_score": 0.40457683025013064,
+      "retrain_cooldown_active": true,
+      "retrain_cooldown_until": "2026-05-14T09:48:02.949693",
+      "last_retrained_at": "2026-05-13T09:48:02.949693"
+    },
+    "district:4": {
+      "district_id": 4,
+      "major_drift_streak": 4,
+      "last_drift_detected": true,
+      "last_drift_level": "major",
+      "last_mae": 1.9527307669321694,
+      "mae_baseline": 1.9527307669321694,
+      "mae_increase_ratio": 0.0,
+      "retrain_triggered": false,
+      "last_evaluated_at": "2026-05-11T23:00:00",
+      "last_drift_score": 0.4033221024553704,
+      "retrain_cooldown_active": true,
+      "retrain_cooldown_until": "2026-05-14T09:48:15.584577",
+      "last_retrained_at": "2026-05-13T09:48:15.584577"
+    },
+    "district:5": {
+      "district_id": 5,
+      "major_drift_streak": 4,
+      "last_drift_detected": true,
+      "last_drift_level": "major",
+      "last_mae": 1.4057589848836265,
+      "mae_baseline": 1.4057589848836265,
+      "mae_increase_ratio": 0.0,
+      "retrain_triggered": false,
+      "last_evaluated_at": "2026-05-11T23:00:00",
+      "last_drift_score": 0.6318141789804151,
+      "retrain_cooldown_active": true,
+      "retrain_cooldown_until": "2026-05-14T09:48:29.713251",
+      "last_retrained_at": "2026-05-13T09:48:29.713251"
+    }
+  }
+}

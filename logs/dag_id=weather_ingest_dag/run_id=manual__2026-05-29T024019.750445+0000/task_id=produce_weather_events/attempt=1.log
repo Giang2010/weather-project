@@ -1,0 +1,43 @@
+[2026-05-29T02:40:24.054+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-29T02:40:24.070+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_ingest_dag.produce_weather_events manual__2026-05-29T02:40:19.750445+00:00 [queued]>
+[2026-05-29T02:40:24.080+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_ingest_dag.produce_weather_events manual__2026-05-29T02:40:19.750445+00:00 [queued]>
+[2026-05-29T02:40:24.082+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-29T02:40:24.095+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): produce_weather_events> on 2026-05-29 02:40:19.750445+00:00
+[2026-05-29T02:40:24.100+0000] {standard_task_runner.py:72} INFO - Started process 303 to run task
+[2026-05-29T02:40:24.103+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'weather_ingest_dag', 'produce_weather_events', 'manual__2026-05-29T02:40:19.750445+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/weather_ingest_dag.py', '--cfg-path', '/tmp/tmpwkudq879']
+[2026-05-29T02:40:24.106+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask produce_weather_events
+[2026-05-29T02:40:24.168+0000] {task_command.py:467} INFO - Running <TaskInstance: weather_ingest_dag.produce_weather_events manual__2026-05-29T02:40:19.750445+00:00 [running]> on host 83a1233e2efd
+[2026-05-29T02:40:24.249+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_ingest_dag' AIRFLOW_CTX_TASK_ID='produce_weather_events' AIRFLOW_CTX_EXECUTION_DATE='2026-05-29T02:40:19.750445+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-29T02:40:19.750445+00:00'
+[2026-05-29T02:40:24.251+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-29T02:40:24.262+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-05-29T02:40:24.265+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/project && python Code/producer.py --once']
+[2026-05-29T02:40:24.273+0000] {subprocess.py:99} INFO - Output:
+[2026-05-29T02:40:25.355+0000] {subprocess.py:106} INFO - 🚀 START PRODUCER CYCLE...
+[2026-05-29T02:40:25.356+0000] {subprocess.py:106} INFO - 
+[2026-05-29T02:40:25.357+0000] {subprocess.py:106} INFO - 🕐 Sync at: 2026-05-29 02:40:25.329222
+[2026-05-29T02:40:25.358+0000] {subprocess.py:106} INFO - ❌ Error HoanKiem: relation "districts" does not exist
+[2026-05-29T02:40:25.358+0000] {subprocess.py:106} INFO - LINE 1: SELECT id FROM districts WHERE name = 'HoanKiem'
+[2026-05-29T02:40:25.359+0000] {subprocess.py:106} INFO -                        ^
+[2026-05-29T02:40:25.359+0000] {subprocess.py:106} INFO - 
+[2026-05-29T02:40:25.360+0000] {subprocess.py:106} INFO - ❌ Error CauGiay: relation "districts" does not exist
+[2026-05-29T02:40:25.361+0000] {subprocess.py:106} INFO - LINE 1: SELECT id FROM districts WHERE name = 'CauGiay'
+[2026-05-29T02:40:25.362+0000] {subprocess.py:106} INFO -                        ^
+[2026-05-29T02:40:25.362+0000] {subprocess.py:106} INFO - 
+[2026-05-29T02:40:25.363+0000] {subprocess.py:106} INFO - ❌ Error BaDinh: relation "districts" does not exist
+[2026-05-29T02:40:25.364+0000] {subprocess.py:106} INFO - LINE 1: SELECT id FROM districts WHERE name = 'BaDinh'
+[2026-05-29T02:40:25.364+0000] {subprocess.py:106} INFO -                        ^
+[2026-05-29T02:40:25.365+0000] {subprocess.py:106} INFO - 
+[2026-05-29T02:40:25.365+0000] {subprocess.py:106} INFO - ❌ Error DongDa: relation "districts" does not exist
+[2026-05-29T02:40:25.366+0000] {subprocess.py:106} INFO - LINE 1: SELECT id FROM districts WHERE name = 'DongDa'
+[2026-05-29T02:40:25.367+0000] {subprocess.py:106} INFO -                        ^
+[2026-05-29T02:40:25.367+0000] {subprocess.py:106} INFO - 
+[2026-05-29T02:40:25.367+0000] {subprocess.py:106} INFO - ❌ Error HaiBaTrung: relation "districts" does not exist
+[2026-05-29T02:40:25.368+0000] {subprocess.py:106} INFO - LINE 1: SELECT id FROM districts WHERE name = 'HaiBaTrung'
+[2026-05-29T02:40:25.368+0000] {subprocess.py:106} INFO -                        ^
+[2026-05-29T02:40:25.369+0000] {subprocess.py:106} INFO - 
+[2026-05-29T02:40:25.439+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-05-29T02:40:25.468+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-29T02:40:25.469+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=weather_ingest_dag, task_id=produce_weather_events, run_id=manual__2026-05-29T02:40:19.750445+00:00, execution_date=20260529T024019, start_date=20260529T024024, end_date=20260529T024025
+[2026-05-29T02:40:25.523+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-29T02:40:25.541+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-29T02:40:25.546+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
